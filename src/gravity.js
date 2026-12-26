@@ -319,8 +319,8 @@ export function useGravityIcons(containerRef, iconNames, scrollPhysicsEnabled) {
       ({ img: icon, pos, visualWidth, visualHeight }, index) => {
         // Switch the icon from CSS-flow layout to absolute positioning
         icon.classList.remove("icon-layout-probe");
-        icon.style.left = `${pos.x - visualWidth / 2}px`;
-        icon.style.top = `${pos.y - visualHeight / 2}px`;
+        icon.style.left = "0px";
+        icon.style.top = "0px"
 
         const radius = Math.max(visualWidth, visualHeight) / 2;
         const body = createIconBody(pos, radius, mobile);
@@ -371,11 +371,20 @@ export function useGravityIcons(containerRef, iconNames, scrollPhysicsEnabled) {
           straightenBody(body);
 
           const floatOffset = Math.sin(now / 900 + floatPhase) * floatDistance;
-          img.style.transform = `rotate(${body.angle}rad)`;
-          img.style.translate = `0 ${floatOffset}px`;
-          img.style.left = `${body.position.x - visualWidth / 2}px`;
-          img.style.top = `${body.position.y - visualHeight / 2}px`;
+          // img.style.transform = `rotate(${body.angle}rad)`;
+          // img.style.translate = `0 ${floatOffset}px`;
+          // img.style.left = `${body.position.x - visualWidth / 2}px`;
+          // img.style.top = `${body.position.y - visualHeight / 2}px`;
 
+          
+          // position, float and rotation in one GPU-friendly transform
+            
+            
+          const x = body.position.x - visualWidth / 2;
+          const y = body.position.y - visualHeight / 2 + floatOffset;
+
+
+          img.style.transform = `translate(${x}px, ${y}px) rotate(${body.angle}rad)`;
           if (isFallingRef.current) {
             img.classList.add("falling");
           } else {
