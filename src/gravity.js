@@ -354,6 +354,8 @@ export function useGravityIcons(containerRef, iconNames, scrollPhysicsEnabled) {
     // 3. Render loop
     const lastMovingAt = new WeakMap();
 
+    let rafID;
+
     const updatePositions = () => {
       const now = performance.now();
 
@@ -385,15 +387,9 @@ export function useGravityIcons(containerRef, iconNames, scrollPhysicsEnabled) {
 
 
           img.style.transform = `translate(${x}px, ${y}px) rotate(${body.angle}rad)`;
-          if (isFallingRef.current) {
-            img.classList.add("falling");
-          } else {
-            img.classList.remove("falling");
-          }
         }
       );
-
-      requestAnimationFrame(updatePositions);
+      rafID = requestAnimationFrame(updatePositions);
     };
 
     updatePositions();
@@ -401,6 +397,7 @@ export function useGravityIcons(containerRef, iconNames, scrollPhysicsEnabled) {
     // Cleanup
     const currentContainer = container;
     return () => {
+      cancelAnimationFrame(rafID);
       if (runnerRef.current) {
         Matter.Runner.stop(runnerRef.current);
         runnerRef.current = null;
@@ -416,6 +413,7 @@ export function useGravityIcons(containerRef, iconNames, scrollPhysicsEnabled) {
         }
       }
       bodiesRef.current = [];
+      
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

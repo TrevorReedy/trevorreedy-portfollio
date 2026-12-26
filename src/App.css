@@ -47,7 +47,7 @@ body {
   /* width/height now set dynamically in JS */
   transition: filter 0.2s ease-out;
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
-  will-change: transform, translate, left, top;
+  will-change: transform;
   pointer-events: none;
 }
 
@@ -63,10 +63,6 @@ body {
   height: 42px;
 }
 
-/* Motion blur while scrolling */
-.icon.falling {
-  filter: blur(.5px) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
-}
 
 /* App Layout */
 .App {
@@ -477,9 +473,6 @@ body {
   .icon {
     transition: none !important;
   }
-  .icon.falling {
-    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3)) !important;
-  }
 }
 
 /* about me */
@@ -611,7 +604,6 @@ body {
   border: 1px solid rgba(148, 163, 184, 0.45);
   border-radius: 999px;
   padding: 2rem;
-  backdrop-filter: blur(100px);
   box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
   transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 
@@ -744,4 +736,15 @@ body {
 .switch input:focus-visible + .slider {
   outline: 3px solid rgba(96, 165, 250, 0.6);
   outline-offset: 4px;
+}
+/* Shown when the lazily loaded blog page fails to download */
+.blog-load-error {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-size: 1.2rem;
+  color: #0f172a;
 }

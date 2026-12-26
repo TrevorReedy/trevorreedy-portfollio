@@ -4,7 +4,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
 import "highlight.js/styles/github-dark.css";
-import { PROJECTS } from "./App.js";
+import { PROJECTS } from "./projects.js";
 
 function buildRawUrl(blog) {
   const owner = blog.owner;
